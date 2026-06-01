@@ -10,6 +10,9 @@ export const prisma =
       url: (process.env.DATABASE_URL && process.env.DATABASE_URL !== "undefined") 
            ? process.env.DATABASE_URL 
            : "file:dev.db",
+      authToken: (process.env.DATABASE_AUTH_TOKEN && process.env.DATABASE_AUTH_TOKEN !== "undefined")
+           ? process.env.DATABASE_AUTH_TOKEN
+           : undefined,
     }),
   });
 
