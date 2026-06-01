@@ -1,0 +1,65 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  engineType = "library"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model PickupRequest {
+  id                String   @id @default(cuid())
+  companyName       String?
+  contactName       String
+  phone             String
+  email             String?
+  city              String
+  address           String
+  pickupDate        DateTime
+  pickupTime        String
+  description       String?
+  additionalMessage String?
+  status            String   @default("Pending") // Pending, Scheduled, Dispatched, Completed
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model News {
+  id          String   @id @default(cuid())
+  title       String
+  image       String?
+  description String
+  content     String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model RecyclingCategory {
+  id          String          @id @default(cuid())
+  name        String
+  description String?
+  items       RecyclingItem[]
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+}
+
+model RecyclingItem {
+  id          String            @id @default(cuid())
+  name        String
+  categoryId  String
+  category    RecyclingCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  role         String   @default("ADMIN")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
